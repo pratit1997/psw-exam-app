@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NACC PSW Exam Simulator</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warn: #d97706;
+      --warn-bg: #fef3c7;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    header.app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header.app-header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    .badge-green { background: var(--success-bg); color: #166534; }
+    .badge-red { background: var(--danger-bg); color: #991b1b; }
+    .badge-amber { background: var(--warn-bg); color: #92400e; }
+    .badge-gray { background: #f1f5f9; color: #334155; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .card h2, .card h3 {
+      margin-top: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-secondary { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover:not(:disabled) { background: #f1f5f9; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover:not(:disabled) { background: #15803d; }
+    .btn-warn { background: var(--warn-bg); color: #92400e; border-color: #fde68a; }
+    .btn-sm { padding: 5px 10px; font-size: 13px; }
+
+    .dropzone {
+      border: 2px dashed #cbd5e1;
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .dropzone.dragover {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .field input[type="number"],
+    .field input[type="text"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .stat-pill {
+      background: #f1f5f9;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .stat-pill strong { font-size: 15px; }
+
+    .hidden { display: none !important; }
+
+    /* Exam Layout */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .exam-layout { grid-template-columns: 1fr; }
+    }
+
+    .exam-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      box-shadow: var(--shadow);
+    }
+
+    .timer {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: #f1f5f9;
+    }
+    .timer.low { background: var(--danger-bg); color: var(--danger); }
+
+    .progress-wrap {
+      flex: 1;
+      min-width: 160px;
+      max-width: 340px;
+    }
+    .progress-bar {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.2s;
+    }
+
+    .question-stem {
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin: 12px 0 18px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .option-item:hover { border-color: #93c5fd; background: #f8fafc; }
+    .option-item.selected { border-color: var(--primary); background: #eff6ff; }
+    .option-item input { margin-top: 4px; transform: scale(1.15); cursor: pointer; }
+    .option-letter {
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 22px;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .nav-btn {
+      padding: 7px 0;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+    }
+    .nav-btn.answered { background: #dbeafe; border-color: #93c5fd; color: #1e3a8a; }
+    .nav-btn.current { outline: 2px solid var(--primary); outline-offset: 1px; }
+    .nav-btn.flagged::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--warn);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    /* Tables */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    table.data-table th, table.data-table td {
+      padding: 10px 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    table.data-table th {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+
+    /* Review cards */
+    .review-card {
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .review-card.correct { border-color: #bbf7d0; background: #f0fdf4; }
+    .review-card.wrong { border-color: #fecaca; background: #fef2f2; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 1000;
+      overflow-y: auto;
+      padding: 24px 16px;
+    }
+    .modal-box {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+
+    .source-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .source-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      background: #f8fafc;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div>
+        <h1>NACC PSW Exam Simulator</h1>
+        <div style="font-size: 13px; color: var(--muted);">Timed mock exams, question bank auditor, and persistent attempt reports</div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <span id="unsaved-badge" class="badge badge-amber hidden">Unsaved Edits</span>
+        <button id="btn-back-home" class="btn btn-secondary btn-sm hidden" onclick="showView('setup')">Back to Home</button>
+      </div>
+    </header>
+
+    <!-- ===================== SETUP / HOME VIEW ===================== -->
+    <section id="view-setup">
+      <!-- Question Bank Loader -->
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+          <h2 style="margin: 0;">1. Question Bank</h2>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button id="btn-open-audit" class="btn btn-secondary btn-sm" onclick="openAuditView()" disabled>Audit &amp; Edit Question Bank</button>
+            <button id="btn-export-json" class="btn btn-secondary btn-sm" onclick="exportBankJSON()" disabled>Export Updated JSON</button>
+          </div>
+        </div>
+
+        <div id="bank-status-box" class="hidden">
+          <div class="stats-bar" id="bank-stats"></div>
+        </div>
+
+        <div id="dropzone" class="dropzone" onclick="document.getElementById('file-input').click()">
+          <input type="file" id="file-input" accept=".json" class="hidden" />
+          <div id="dropzone-text">
+            <strong>Loading <code>questions.json</code>...</strong> or drag &amp; drop a JSON file here (or click to browse)
+          </div>
+        </div>
+      </div>
+
+      <!-- Exam Configuration -->
+      <div id="exam-config-card" class="card hidden">
+        <h2>2. Exam Settings (NACC Standard Defaults)</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="cfg-count">Number of Questions</label>
+            <input type="number" id="cfg-count" min="1" value="200" />
+          </div>
+          <div class="field">
+            <label for="cfg-time">Time Limit (Minutes, 0 = Untimed)</label>
+            <input type="number" id="cfg-time" min="0" value="150" />
+          </div>
+          <div class="field">
+            <label for="cfg-pass">Passing Score (%)</label>
+            <input type="number" id="cfg-pass" min="1" max="100" value="65" />
+          </div>
+          <div class="field">
+            <label for="cfg-mode">Mode</label>
+            <select id="cfg-mode">
+              <option value="exam">Exam Mode (Score &amp; review at end)</option>
+              <option value="practice">Practice Mode (Check answer per question)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top: 16px;">
+          <label>Include Mock Tests / Sources</label>
+          <div id="source-filter-list" class="source-checks"></div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 18px; margin-top: 16px;">
+          <label class="checkbox-row">
+            <input type="checkbox" id="cfg-shuffle-q" checked />
+            Shuffle questions
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="cfg-shuffle-opt" />
+            Shuffle answer options
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="cfg-force-msq" />
+            Always use MSQ checkboxes
+          </label>
+        </div>
+
+        <div style="margin-top: 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+          <button class="btn btn-primary" onclick="startExam()">Start Exam</button>
+          <span id="eligible-count-note" style="font-size: 13px; color: var(--muted);"></span>
+        </div>
+      </div>
+
+      <!-- Past Attempts History -->
+      <div class="card" id="history-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+          <h2 style="margin: 0;">Past Attempts</h2>
+          <button id="clear-history-btn" class="btn btn-danger btn-sm" onclick="clearAttemptHistory()">Clear All</button>
+        </div>
+        <div id="history-list" style="overflow-x: auto;">No attempts saved yet.</div>
+      </div>
+    </section>
+
+    <!-- ===================== EXAM VIEW ===================== -->
+    <section id="view-exam" class="hidden">
+      <div class="exam-topbar">
+        <div style="font-weight: 700;" id="exam-q-counter">Question 1 of 200</div>
+        <div class="progress-wrap">
+          <div style="font-size: 12px; color: var(--muted); display: flex; justify-content: space-between;">
+            <span id="exam-answered-label">0 answered</span>
+            <span id="exam-flagged-label">0 flagged</span>
+          </div>
+          <div class="progress-bar"><div id="exam-progress-fill" class="progress-fill" style="width: 0%;"></div></div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div id="exam-timer" class="timer">150:00</div>
+          <button class="btn btn-danger btn-sm" onclick="confirmSubmitExam()">Submit Exam</button>
+        </div>
+      </div>
+
+      <div class="exam-layout">
+        <!-- Active Question Card -->
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <span id="exam-q-meta" class="badge badge-gray"></span>
+            <button id="btn-flag" class="btn btn-secondary btn-sm" onclick="toggleFlag()">Flag for Review</button>
+          </div>
+
+          <div id="exam-q-stem" class="question-stem"></div>
+          <div id="exam-q-hint" style="font-size: 12px; color: var(--muted); margin-bottom: 10px;"></div>
+          <div id="exam-options"></div>
+
+          <div id="practice-feedback" class="hidden" style="margin-top: 14px; padding: 12px; border-radius: 8px; font-size: 14px;"></div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 10px;">
+            <button id="btn-prev" class="btn btn-secondary" onclick="navigateQuestion(-1)">Previous</button>
+            <div style="display: flex; gap: 8px;">
+              <button id="btn-check-practice" class="btn btn-warn hidden" onclick="checkPracticeAnswer()">Check Answer</button>
+              <button id="btn-next" class="btn btn-primary" onclick="navigateQuestion(1)">Next</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Navigator -->
+        <aside class="card">
+          <h3 style="margin-bottom: 10px;">Question Navigator</h3>
+          <div id="nav-grid" class="nav-grid"></div>
+          <div class="legend">
+            <span><strong style="color: #1e3a8a;">■</strong> Answered</span>
+            <span><strong style="color: var(--warn);">●</strong> Flagged</span>
+            <span><strong style="color: var(--primary);">□</strong> Current</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== RESULTS VIEW ===================== -->
+    <section id="view-results" class="hidden">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <h2 style="margin-bottom: 4px;">Exam Results</h2>
+            <div id="results-subtitle" style="color: var(--muted); font-size: 14px;"></div>
+          </div>
+          <span id="results-status-badge" class="badge" style="font-size: 15px; padding: 6px 14px;"></span>
+        </div>
+
+        <div class="stats-bar" id="results-stats"></div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px;">
+          <button class="btn btn-primary" onclick="showView('setup')">Back to Home &amp; History</button>
+          <button class="btn btn-secondary" onclick="startExam()">Retake with Same Settings</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
+          <h3 style="margin: 0;">Detailed Question Review</h3>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <label class="checkbox-row"><input type="radio" name="res-filter" value="all" checked onchange="renderResultsReview()"> All</label>
+            <label class="checkbox-row"><input type="radio" name="res-filter" value="wrong" onchange="renderResultsReview()"> Incorrect Only</label>
+            <label class="checkbox-row"><input type="radio" name="res-filter" value="flagged" onchange="renderResultsReview()"> Flagged Only</label>
+          </div>
+        </div>
+        <div id="results-review-list"></div>
+      </div>
+    </section>
+
+    <!-- ===================== AUDIT & EDIT VIEW ===================== -->
+    <section id="view-audit" class="hidden">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+          <h2 style="margin: 0;">Audit &amp; Edit Question Bank</h2>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-success btn-sm" onclick="exportBankJSON()">Export Updated JSON</button>
+            <button class="btn btn-secondary btn-sm" onclick="showView('setup')">Done</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 14px;">
+          <div class="field">
+            <label for="audit-search">Search by Q# or keyword</label>
+            <input type="text" id="audit-search" placeholder="e.g. Q125 or catheter..." oninput="renderAuditList()" />
+          </div>
+          <div class="field">
+            <label for="audit-filter">Filter</label>
+            <select id="audit-filter" onchange="renderAuditList()">
+              <option value="flagged">Flagged Issues Only</option>
+              <option value="all">All Questions</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="audit-summary" style="font-size: 13px; color: var(--muted); margin-bottom: 12px;"></div>
+        <div id="audit-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== PAST ATTEMPT REPORT MODAL ===================== -->
+  <div id="history-report-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="report-modal-title" style="margin: 0; font-size: 1.25rem;">Attempt Report</h2>
+        <button class="btn btn-secondary btn-sm" onclick="closeAttemptReport()">Close</button>
+      </div>
+      <div id="report-modal-summary" style="margin-bottom: 14px; font-weight: 600;"></div>
+      <div style="margin-bottom: 14px;">
+        <label class="checkbox-row">
+          <input type="checkbox" id="report-wrong-only" onchange="renderActiveReportItems()" />
+          Show incorrect answers only
+        </label>
+      </div>
+      <div id="report-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ===================== EDIT QUESTION MODAL ===================== -->
+  <div id="edit-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="edit-modal-title" style="margin: 0; font-size: 1.2rem;">Edit Question</h2>
+        <button class="btn btn-secondary btn-sm" onclick="closeEditModal()">Cancel</button>
+      </div>
+      <div class="field" style="margin-bottom: 12px;">
+        <label>Question Stem</label>
+        <textarea id="edit-stem" rows="3"></textarea>
+      </div>
+      <div class="field" style="margin-bottom: 12px;">
+        <label>Options (check the correct answer(s))</label>
+        <div id="edit-options-container"></div>
+        <button class="btn btn-secondary btn-sm" style="margin-top: 6px;" onclick="addEditOptionRow()">+ Add Option</button>
+      </div>
+      <div class="field" style="margin-bottom: 16px;">
+        <label>Explanation (optional)</label>
+        <textarea id="edit-explanation" rows="2"></textarea>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <button class="btn btn-danger btn-sm" onclick="deleteEditingQuestion()">Delete Question</button>
+        <button class="btn btn-primary" onclick="saveEditingQuestion()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===================== STATE =====================
+    let rawBank = [];
+    let loadedFileName = "questions.json";
+    let hasUnsavedEdits = false;
+
+    // Active exam state
+    let examQuestions = [];
+    let userAnswers = {};       // index -> array of selected option indices
+    let flaggedSet = new Set();
+    let currentIndex = 0;
+    let examMode = "exam";
+    let passingScore = 65;
+    let totalTimeSec = 0;
+    let remainingSec = 0;
+    let startTimestamp = 0;
+    let timerInterval = null;
+    let lastResult = null;
+
+    // Audit/Edit state
+    let editingBankIndex = -1;
+
+    // History state
+    const HISTORY_KEY = "psw_exam_attempts_v1";
+    let activeReportAttempt = null;
+
+    // ===================== UTILITIES =====================
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function letterOf(idx) {
+      return String.fromCharCode(65 + idx);
+    }
+
+    function formatDuration(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const rem = s % 60;
+      if (h > 0) return `${h}h ${m}m ${rem}s`;
+      return `${m}m ${rem}s`;
+    }
+
+    function formatClock(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function isTrueFalse(options) {
+      if (!Array.isArray(options) || options.length !== 2) return false;
+      const norm = new Set(options.map(o => String(o).trim().toLowerCase().replace(/\.$/, "")));
+      return norm.has("true") && norm.has("false");
+    }
+
+    function getQuestionFlags(q) {
+      const flags = [];
+      if (!q.correct || q.correct.length === 0) flags.push("No Answer");
+      if (q.options.length !== 4 && !isTrueFalse(q.options)) flags.push(`Option Count (${q.options.length})`);
+      if (q.options.some(o => !String(o).trim())) flags.push("Empty Option");
+      if (q.correct.some(c => c < 0 || c >= q.options.length)) flags.push("Invalid Answer Index");
+      return flags;
+    }
+
+    function isQuestionCorrect(q, selectedArr) {
+      const sel = [...(selectedArr || [])].sort((a, b) => a - b);
+      const cor = [...(q.correct || [])].sort((a, b) => a - b);
+      if (sel.length !== cor.length || cor.length === 0) return false;
+      return sel.every((v, i) => v === cor[i]);
+    }
+
+    function showView(name) {
+      ["setup", "exam", "results", "audit"].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle("hidden", v !== name);
+      });
+      document.getElementById("btn-back-home").classList.toggle("hidden", name === "setup" || name === "exam");
+      if (name === "setup") {
+        populateSetup();
+        renderAttemptHistory();
+      }
+    }
+
+    function updateUnsavedUI() {
+      document.getElementById("unsaved-badge").classList.toggle("hidden", !hasUnsavedEdits);
+    }
+
+    // ===================== BANK LOADING =====================
+    function loadBankData(parsed, fileName) {
+      if (!Array.isArray(parsed) || !parsed.length) {
+        alert("Invalid JSON: expected a non-empty array of questions.");
+        return;
+      }
+      loadedFileName = fileName || "questions.json";
+      rawBank = parsed.map((q, i) => ({
+        id: q.id ?? (i + 1),
+        source: q.source || "Question Bank",
+        question: String(q.question || ""),
+        options: Array.isArray(q.options) ? q.options.map(String) : [],
+        correct: Array.isArray(q.correct) ? q.correct.map(Number) : [],
+        explanation: q.explanation ? String(q.explanation) : ""
+      }));
+      hasUnsavedEdits = false;
+      updateUnsavedUI();
+      populateSetup();
+    }
+
+    function populateSetup() {
+      if (!rawBank.length) return;
+
+      const validCount = rawBank.filter(q => q.correct.length > 0 && q.options.length >= 2).length;
+      const flaggedCount = rawBank.filter(q => getQuestionFlags(q).length > 0).length;
+      const sources = [...new Set(rawBank.map(q => q.source))];
+
+      document.getElementById("bank-status-box").classList.remove("hidden");
+      document.getElementById("exam-config-card").classList.remove("hidden");
+      document.getElementById("btn-open-audit").disabled = false;
+      document.getElementById("btn-export-json").disabled = false;
+
+      document.getElementById("dropzone-text").innerHTML =
+        `Loaded <strong>${escapeHtml(loadedFileName)}</strong> — drop another JSON file here to replace it.`;
+
+      document.getElementById("bank-stats").innerHTML = `
+        <div class="stat-pill">Total Questions: <strong>${rawBank.length}</strong></div>
+        <div class="stat-pill">Ready for Exam: <strong>${validCount}</strong></div>
+        <div class="stat-pill">Sources: <strong>${sources.length}</strong></div>
+        <div class="stat-pill">Audit Flags: <strong style="color:${flaggedCount ? 'var(--warn)' : 'var(--success)'};">${flaggedCount}</strong></div>
+      `;
+
+      // Source checkboxes (preserve existing checks if same sources)
+      const listEl = document.getElementById("source-filter-list");
+      listEl.innerHTML = sources.map((src, idx) => {
+        const cnt = rawBank.filter(q => q.source === src && q.correct.length > 0).length;
+        return `
+          <label class="source-chip">
+            <input type="checkbox" class="src-check" value="${escapeHtml(src)}" checked onchange="updateEligibleCount()" />
+            <span>${escapeHtml(src)} (${cnt})</span>
+          </label>
+        `;
+      }).join("");
+
+      updateEligibleCount();
+    }
+
+    function getSelectedSources() {
+      return [...document.querySelectorAll(".src-check:checked")].map(el => el.value);
+    }
+
+    function updateEligibleCount() {
+      const selected = new Set(getSelectedSources());
+      const eligible = rawBank.filter(q => selected.has(q.source) && q.correct.length > 0 && q.options.length >= 2);
+      document.getElementById("eligible-count-note").textContent = `${eligible.length} eligible questions selected`;
+      const countInput = document.getElementById("cfg-count");
+      if (parseInt(countInput.value, 10) > eligible.length && eligible.length > 0) {
+        countInput.value = eligible.length;
+      }
+    }
+
+    // Drag & Drop + File Picker
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("file-input");
+
+    ["dragenter", "dragover"].forEach(ev => {
+      dropzone.addEventListener(ev, e => {
+        e.preventDefault();
+        dropzone.classList.add("dragover");
+      });
+    });
+    ["dragleave", "drop"].forEach(ev => {
+      dropzone.addEventListener(ev, e => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+      });
+    });
+    dropzone.addEventListener("drop", e => {
+      const file = e.dataTransfer.files[0];
+      if (file) readUploadedFile(file);
+    });
+    fileInput.addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (file) readUploadedFile(file);
+      fileInput.value = "";
+    });
+
+    function readUploadedFile(file) {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          loadBankData(parsed, file.name);
+        } catch (err) {
+          alert("Failed to parse JSON file: " + err.message);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // ===================== EXAM ENGINE =====================
+    function startExam() {
+      const selectedSources = new Set(getSelectedSources());
+      let pool = rawBank.filter(q => selectedSources.has(q.source) && q.correct.length > 0 && q.options.length >= 2);
+      if (!pool.length) {
+        alert("No eligible questions available. Please select at least one source.");
+        return;
+      }
+
+      const desiredCount = Math.max(1, Math.min(pool.length, parseInt(document.getElementById("cfg-count").value, 10) || 200));
+      const minutes = Math.max(0, parseInt(document.getElementById("cfg-time").value, 10) || 0);
+      passingScore = Math.max(1, Math.min(100, parseInt(document.getElementById("cfg-pass").value, 10) || 65));
+      examMode = document.getElementById("cfg-mode").value;
+      const doShuffleQ = document.getElementById("cfg-shuffle-q").checked;
+      const doShuffleOpt = document.getElementById("cfg-shuffle-opt").checked;
+
+      if (doShuffleQ) pool = shuffleArray(pool);
+      pool = pool.slice(0, desiredCount);
+
+      examQuestions = pool.map(q => {
+        if (!doShuffleOpt) {
+          return { ...q, options: [...q.options], correct: [...q.correct] };
+        }
+        const indexed = q.options.map((text, origIdx) => ({ text, isCorrect: q.correct.includes(origIdx) }));
+        const mixed = shuffleArray(indexed);
+        return {
+          ...q,
+          options: mixed.map(x => x.text),
+          correct: mixed.map((x, idx) => (x.isCorrect ? idx : -1)).filter(idx => idx !== -1)
+        };
+      });
+
+      userAnswers = {};
+      flaggedSet = new Set();
+      currentIndex = 0;
+      totalTimeSec = minutes * 60;
+      remainingSec = totalTimeSec;
+      startTimestamp = Date.now();
+
+      clearInterval(timerInterval);
+      const timerEl = document.getElementById("exam-timer");
+      timerEl.classList.remove("low");
+
+      if (totalTimeSec > 0) {
+        timerEl.textContent = formatClock(remainingSec);
+        timerInterval = setInterval(() => {
+          remainingSec--;
+          timerEl.textContent = formatClock(remainingSec);
+          if (remainingSec <= 300) timerEl.classList.add("low");
+          if (remainingSec <= 0) {
+            clearInterval(timerInterval);
+            alert("Time is up! Submitting your exam now.");
+            submitExam();
+          }
+        }, 1000);
+      } else {
+        timerEl.textContent = "Untimed";
+      }
+
+      showView("exam");
+      renderNavGrid();
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      const q = examQuestions[currentIndex];
+      const total = examQuestions.length;
+      const forceMsq = document.getElementById("cfg-force-msq").checked;
+      const isMulti = forceMsq || q.correct.length > 1;
+      const selected = userAnswers[currentIndex] || [];
+
+      document.getElementById("exam-q-counter").textContent = `Question ${currentIndex + 1} of ${total}`;
+      document.getElementById("exam-q-meta").textContent = `${q.source} • Q${q.id}`;
+      document.getElementById("exam-q-stem").textContent = q.question;
+      document.getElementById("exam-q-hint").textContent = isMulti
+        ? "Select all that apply."
+        : "Select one answer.";
+
+      const flagBtn = document.getElementById("btn-flag");
+      const isFlagged = flaggedSet.has(currentIndex);
+      flagBtn.textContent = isFlagged ? "Flagged (Unflag)" : "Flag for Review";
+      flagBtn.className = isFlagged ? "btn btn-warn btn-sm" : "btn btn-secondary btn-sm";
+
+      const optsEl = document.getElementById("exam-options");
+      optsEl.innerHTML = q.options.map((opt, idx) => {
+        const checked = selected.includes(idx);
+        const inputType = isMulti ? "checkbox" : "radio";
+        return `
+          <label class="option-item ${checked ? "selected" : ""}">
+            <input type="${inputType}" name="q-opt" value="${idx}" ${checked ? "checked" : ""} onchange="handleOptionChange(${idx}, ${isMulti})" />
+            <span class="option-letter">${letterOf(idx)}.</span>
+            <span>${escapeHtml(opt)}</span>
+          </label>
+        `;
+      }).join("");
+
+      const fb = document.getElementById("practice-feedback");
+      fb.classList.add("hidden");
+      fb.innerHTML = "";
+      document.getElementById("btn-check-practice").classList.toggle("hidden", examMode !== "practice");
+
+      document.getElementById("btn-prev").disabled = currentIndex === 0;
+      const nextBtn = document.getElementById("btn-next");
+      if (currentIndex === total - 1) {
+        nextBtn.textContent = "Finish & Submit";
+        nextBtn.onclick = confirmSubmitExam;
+      } else {
+        nextBtn.textContent = "Next";
+        nextBtn.onclick = () => navigateQuestion(1);
+      }
+
+      updateExamProgress();
+      renderNavGrid();
+    }
+
+    function handleOptionChange(optIdx, isMulti) {
+      let current = userAnswers[currentIndex] ? [...userAnswers[currentIndex]] : [];
+      if (isMulti) {
+        if (current.includes(optIdx)) current = current.filter(i => i !== optIdx);
+        else current.push(optIdx);
+      } else {
+        current = [optIdx];
+      }
+      if (current.length) userAnswers[currentIndex] = current;
+      else delete userAnswers[currentIndex];
+
+      renderCurrentQuestion();
+    }
+
+    function toggleFlag() {
+      if (flaggedSet.has(currentIndex)) flaggedSet.delete(currentIndex);
+      else flaggedSet.add(currentIndex);
+      renderCurrentQuestion();
+    }
+
+    function navigateQuestion(delta) {
+      const next = currentIndex + delta;
+      if (next >= 0 && next < examQuestions.length) {
+        currentIndex = next;
+        renderCurrentQuestion();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      currentIndex = idx;
+      renderCurrentQuestion();
+    }
+
+    function updateExamProgress() {
+      const total = examQuestions.length;
+      const answered = Object.keys(userAnswers).length;
+      document.getElementById("exam-answered-label").textContent = `${answered}/${total} answered`;
+      document.getElementById("exam-flagged-label").textContent = `${flaggedSet.size} flagged`;
+      document.getElementById("exam-progress-fill").style.width = `${Math.round((answered / total) * 100)}%`;
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById("nav-grid");
+      grid.innerHTML = examQuestions.map((_, i) => {
+        const cls = ["nav-btn"];
+        if (userAnswers[i] && userAnswers[i].length) cls.push("answered");
+        if (flaggedSet.has(i)) cls.push("flagged");
+        if (i === currentIndex) cls.push("current");
+        return `<button class="${cls.join(" ")}" onclick="jumpToQuestion(${i})">${i + 1}</button>`;
+      }).join("");
+    }
+
+    function checkPracticeAnswer() {
+      const q = examQuestions[currentIndex];
+      const sel = userAnswers[currentIndex] || [];
+      const ok = isQuestionCorrect(q, sel);
+      const corText = q.correct.map(i => `${letterOf(i)}. ${escapeHtml(q.options[i])}`).join("; ");
+      const fb = document.getElementById("practice-feedback");
+      fb.classList.remove("hidden");
+      fb.style.background = ok ? "var(--success-bg)" : "var(--danger-bg)";
+      fb.style.color = ok ? "#166534" : "#991b1b";
+      fb.innerHTML = ok
+        ? `<strong>Correct!</strong> ${q.explanation ? "<br>" + escapeHtml(q.explanation) : ""}`
+        : `<strong>Incorrect.</strong> Correct answer: ${corText}${q.explanation ? "<br>" + escapeHtml(q.explanation) : ""}`;
+    }
+
+    function confirmSubmitExam() {
+      const unanswered = examQuestions.length - Object.keys(userAnswers).length;
+      const msg = unanswered > 0
+        ? `You still have ${unanswered} unanswered question(s). Submit exam anyway?`
+        : "Submit your exam and view your score?";
+      if (confirm(msg)) submitExam();
+    }
+
+    function submitExam() {
+      clearInterval(timerInterval);
+      const elapsedSeconds = Math.max(1, Math.round((Date.now() - startTimestamp) / 1000));
+
+      let correctCount = 0;
+      const items = examQuestions.map((q, i) => {
+        const selected = userAnswers[i] || [];
+        const isCorrect = isQuestionCorrect(q, selected);
+        if (isCorrect) correctCount++;
+        return {
+          num: i + 1,
+          id: q.id,
+          source: q.source,
+          question: q.question,
+          options: q.options,
+          correct: q.correct,
+          selected,
+          isCorrect,
+          flagged: flaggedSet.has(i),
+          explanation: q.explanation || ""
+        };
+      });
+
+      const total = items.length;
+      const percent = total ? Math.round((correctCount / total) * 100) : 0;
+      const passed = percent >= passingScore;
+
+      lastResult = {
+        date: new Date().toLocaleString(),
+        score: correctCount,
+        total,
+        percent,
+        passed,
+        passingScore,
+        timeTakenSec: elapsedSeconds,
+        items
+      };
+
+      // Persist attempt to localStorage
+      saveAttemptResult(lastResult);
+
+      // Render Results View
+      document.getElementById("results-subtitle").textContent =
+        `Completed on ${lastResult.date} • Time Taken: ${formatDuration(elapsedSeconds)}`;
+
+      const badge = document.getElementById("results-status-badge");
+      badge.textContent = passed ? "PASSED" : "FAILED";
+      badge.className = passed ? "badge badge-green" : "badge badge-red";
+
+      document.getElementById("results-stats").innerHTML = `
+        <div class="stat-pill">Score: <strong>${correctCount} / ${total} (${percent}%)</strong></div>
+        <div class="stat-pill">Pass Mark: <strong>${passingScore}%</strong></div>
+        <div class="stat-pill">Incorrect: <strong style="color:var(--danger);">${total - correctCount}</strong></div>
+        <div class="stat-pill">Time: <strong>${formatDuration(elapsedSeconds)}</strong></div>
+      `;
+
+      document.querySelector('input[name="res-filter"][value="all"]').checked = true;
+      renderResultsReview();
+      showView("results");
+    }
+
+    function renderResultsReview() {
+      if (!lastResult) return;
+      const filter = document.querySelector('input[name="res-filter"]:checked').value;
+      let list = lastResult.items;
+      if (filter === "wrong") list = list.filter(i => !i.isCorrect);
+      else if (filter === "flagged") list = list.filter(i => i.flagged);
+
+      const el = document.getElementById("results-review-list");
+      if (!list.length) {
+        el.innerHTML = `<p style="color:var(--muted);">No questions match this filter.</p>`;
+        return;
+      }
+
+      el.innerHTML = list.map(it => {
+        const selText = it.selected.length
+          ? it.selected.map(i => `${letterOf(i)}. ${escapeHtml(it.options[i] ?? "")}`).join("; ")
+          : "<em>Unanswered</em>";
+        const corText = it.correct.map(i => `${letterOf(i)}. ${escapeHtml(it.options[i] ?? "")}`).join("; ");
+        return `
+          <div class="review-card ${it.isCorrect ? "correct" : "wrong"}">
+            <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:6px; font-size:12px; color:var(--muted);">
+              <span>Q${it.num} (${escapeHtml(it.source)} #${it.id})</span>
+              <span>${it.flagged ? "⚑ Flagged • " : ""}${it.isCorrect ? "✓ Correct" : "✗ Incorrect"}</span>
+            </div>
+            <div style="font-weight:600; margin-bottom:8px;">${escapeHtml(it.question)}</div>
+            <div style="font-size:13px;"><strong>Your Answer:</strong> ${selText}</div>
+            ${!it.isCorrect ? `<div style="font-size:13px; color:#166534; margin-top:4px;"><strong>Correct Answer:</strong> ${corText}</div>` : ""}
+            ${it.explanation ? `<div style="font-size:13px; color:var(--muted); margin-top:6px;"><em>${escapeHtml(it.explanation)}</em></div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ===================== ATTEMPT HISTORY (localStorage) =====================
+    function getAttemptHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveAttemptResult(result) {
+      const history = getAttemptHistory();
+      const compactAttempt = {
+        id: Date.now(),
+        date: result.date,
+        score: result.score,
+        total: result.total,
+        percent: result.percent,
+        passed: result.passed,
+        passingScore: result.passingScore,
+        timeTakenSec: result.timeTakenSec || 0,
+        items: result.items.map(it => ({
+          num: it.num,
+          source: it.source,
+          question: it.question,
+          options: it.options,
+          correct: it.correct,
+          selected: it.selected,
+          isCorrect: it.isCorrect,
+          explanation: it.explanation || ""
+        }))
+      };
+
+      history.unshift(compactAttempt);
+      try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, 30)));
+      } catch (e) {
+        console.warn("Storage quota reached; keeping latest 10 attempts.", e);
+        try {
+          localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, 10)));
+        } catch (err) {
+          console.error("Could not save attempt to localStorage:", err);
+        }
+      }
+      renderAttemptHistory();
+    }
+
+    function renderAttemptHistory() {
+      const container = document.getElementById("history-list");
+      const clearBtn = document.getElementById("clear-history-btn");
+      const history = getAttemptHistory();
+
+      clearBtn.classList.toggle("hidden", history.length === 0);
+
+      if (!history.length) {
+        container.innerHTML = `<p style="color:var(--muted); margin:0;">No attempts saved yet. Complete an exam to see your score history and full reports here.</p>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Score</th>
+              <th>Status</th>
+              <th>Time</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${history.map(a => `
+              <tr>
+                <td>${escapeHtml(a.date)}</td>
+                <td><strong>${a.score}/${a.total}</strong> (${a.percent}%)</td>
+                <td>
+                  <span class="badge ${a.passed ? "badge-green" : "badge-red"}">
+                    ${a.passed ? "PASS" : "FAIL"}
+                  </span>
+                </td>
+                <td>${formatDuration(a.timeTakenSec)}</td>
+                <td style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button class="btn btn-primary btn-sm" onclick="openAttemptReport(${a.id})">View Report</button>
+                  <button class="btn btn-secondary btn-sm" onclick="deleteAttempt(${a.id})">Delete</button>
+                </td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function openAttemptReport(id) {
+      const attempt = getAttemptHistory().find(a => a.id === id);
+      if (!attempt) return;
+      activeReportAttempt = attempt;
+      document.getElementById("report-modal-title").textContent = `Attempt Report — ${attempt.date}`;
+      document.getElementById("report-modal-summary").innerHTML = `
+        Score: ${attempt.score}/${attempt.total} (${attempt.percent}%) &nbsp;|&nbsp;
+        <span class="badge ${attempt.passed ? "badge-green" : "badge-red"}">${attempt.passed ? "PASSED" : "FAILED"}</span>
+        &nbsp;|&nbsp; Pass Mark: ${attempt.passingScore}% &nbsp;|&nbsp; Time: ${formatDuration(attempt.timeTakenSec)}
+      `;
+      document.getElementById("report-wrong-only").checked = false;
+      renderActiveReportItems();
+      document.getElementById("history-report-modal").classList.remove("hidden");
+    }
+
+    function renderActiveReportItems() {
+      if (!activeReportAttempt) return;
+      const wrongOnly = document.getElementById("report-wrong-only").checked;
+      const body = document.getElementById("report-modal-body");
+      const list = wrongOnly
+        ? activeReportAttempt.items.filter(i => !i.isCorrect)
+        : activeReportAttempt.items;
+
+      if (!list.length) {
+        body.innerHTML = `<p style="color:var(--muted);">No questions match this filter.</p>`;
+        return;
+      }
+
+      body.innerHTML = list.map(it => {
+        const selText = (it.selected || []).length
+          ? it.selected.map(i => `${letterOf(i)}. ${escapeHtml(it.options[i] ?? "")}`).join("; ")
+          : "<em>Unanswered</em>";
+        const corText = (it.correct || []).map(i => `${letterOf(i)}. ${escapeHtml(it.options[i] ?? "")}`).join("; ");
+        return `
+          <div class="review-card ${it.isCorrect ? "correct" : "wrong"}">
+            <div style="font-weight:600; margin-bottom:6px;">Q${it.num}. ${escapeHtml(it.question)}</div>
+            <div style="font-size:13px;"><strong>Your Answer:</strong> ${selText}</div>
+            ${!it.isCorrect ? `<div style="font-size:13px; color:#166534; margin-top:4px;"><strong>Correct Answer:</strong> ${corText}</div>` : ""}
+            ${it.explanation ? `<div style="font-size:13px; color:var(--muted); margin-top:6px;"><em>${escapeHtml(it.explanation)}</em></div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function closeAttemptReport() {
+      document.getElementById("history-report-modal").classList.add("hidden");
+    }
+
+    function deleteAttempt(id) {
+      const updated = getAttemptHistory().filter(a => a.id !== id);
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(updated));
+      renderAttemptHistory();
+    }
+
+    function clearAttemptHistory() {
+      if (!confirm("Delete all saved exam attempts?")) return;
+      localStorage.removeItem(HISTORY_KEY);
+      renderAttemptHistory();
+    }
+
+    // ===================== AUDIT & EDIT BANK =====================
+    function openAuditView() {
+      showView("audit");
+      renderAuditList();
+    }
+
+    function renderAuditList() {
+      const query = document.getElementById("audit-search").value.trim().toLowerCase();
+      const filter = document.getElementById("audit-filter").value;
+
+      const rows = [];
+      rawBank.forEach((q, idx) => {
+        const flags = getQuestionFlags(q);
+        if (filter === "flagged" && flags.length === 0) return;
+        if (query) {
+          const hay = `q${q.id} ${q.source} ${q.question} ${q.options.join(" ")}`.toLowerCase();
+          if (!hay.includes(query)) return;
+        }
+        rows.push({ q, idx, flags });
+      });
+
+      document.getElementById("audit-summary").textContent = `Showing ${rows.length} of ${rawBank.length} questions.`;
+      const listEl = document.getElementById("audit-list");
+
+      if (!rows.length) {
+        listEl.innerHTML = `<p style="color:var(--success); font-weight:600;">No matching or flagged questions found!</p>`;
+        return;
+      }
+
+      listEl.innerHTML = rows.slice(0, 150).map(({ q, idx, flags }) => `
+        <div class="review-card" style="background:#fff;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+            <div style="font-size:12px; color:var(--muted);">
+              <strong>${escapeHtml(q.source)} • Q${q.id}</strong>
+              ${flags.map(f => `<span class="badge badge-amber" style="margin-left:6px;">${escapeHtml(f)}</span>`).join("")}
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="openEditModal(${idx})">Edit</button>
+          </div>
+          <div style="font-weight:600; margin-bottom:6px;">${escapeHtml(q.question)}</div>
+          <div style="font-size:13px; color:var(--muted);">
+            ${q.options.map((o, i) => `<div>${q.correct.includes(i) ? "<strong style='color:var(--success);'>✓ " : ""}${letterOf(i)}. ${escapeHtml(o)}${q.correct.includes(i) ? "</strong>" : ""}</div>`).join("")}
+          </div>
+        </div>
+      `).join("") + (rows.length > 150 ? `<p style="color:var(--muted);">Showing first 150 results. Refine your search to view more.</p>` : "");
+    }
+
+    function openEditModal(idx) {
+      editingBankIndex = idx;
+      const q = rawBank[idx];
+      document.getElementById("edit-modal-title").textContent = `Edit ${q.source} • Q${q.id}`;
+      document.getElementById("edit-stem").value = q.question;
+      document.getElementById("edit-explanation").value = q.explanation || "";
+
+      const container = document.getElementById("edit-options-container");
+      container.innerHTML = "";
+      q.options.forEach((opt, i) => addEditOptionRow(opt, q.correct.includes(i)));
+
+      document.getElementById("edit-modal").classList.remove("hidden");
+    }
+
+    function addEditOptionRow(text = "", isChecked = false) {
+      const container = document.getElementById("edit-options-container");
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex; gap:8px; align-items:center; margin-bottom:8px;";
+      row.innerHTML = `
+        <input type="checkbox" class="edit-opt-check" ${isChecked ? "checked" : ""} title="Mark as correct" />
+        <input type="text" class="edit-opt-text" value="${escapeHtml(text)}" style="flex:1; padding:8px 10px; border:1px solid var(--border); border-radius:6px;" />
+        <button type="button" class="btn btn-secondary btn-sm" onclick="this.parentElement.remove()">✕</button>
+      `;
+      container.appendChild(row);
+    }
+
+    function saveEditingQuestion() {
+      if (editingBankIndex < 0) return;
+      const q = rawBank[editingBankIndex];
+      const stem = document.getElementById("edit-stem").value.trim();
+      const explanation = document.getElementById("edit-explanation").value.trim();
+      const rows = [...document.querySelectorAll("#edit-options-container > div")];
+
+      const options = [];
+      const correct = [];
+      rows.forEach(r => {
+        const txt = r.querySelector(".edit-opt-text").value.trim();
+        const chk = r.querySelector(".edit-opt-check").checked;
+        if (txt) {
+          if (chk) correct.push(options.length);
+          options.push(txt);
+        }
+      });
+
+      q.question = stem;
+      q.options = options;
+      q.correct = correct;
+      q.explanation = explanation;
+
+      hasUnsavedEdits = true;
+      updateUnsavedUI();
+      closeEditModal();
+      renderAuditList();
+    }
+
+    function deleteEditingQuestion() {
+      if (editingBankIndex < 0) return;
+      if (!confirm("Permanently delete this question from the bank?")) return;
+      rawBank.splice(editingBankIndex, 1);
+      hasUnsavedEdits = true;
+      updateUnsavedUI();
+      closeEditModal();
+      renderAuditList();
+    }
+
+    function closeEditModal() {
+      editingBankIndex = -1;
+      document.getElementById("edit-modal").classList.add("hidden");
+    }
+
+    function exportBankJSON() {
+      const blob = new Blob([JSON.stringify(rawBank, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "questions.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      hasUnsavedEdits = false;
+      updateUnsavedUI();
+    }
+
+    // ===================== STARTUP =====================
+    renderAttemptHistory();
+
+    (async function autoLoadBank() {
+      try {
+        const res = await fetch("./questions.json");
+        if (!res.ok) throw new Error("Not found");
+        const parsed = await res.json();
+        loadBankData(parsed, "questions.json");
+      } catch (err) {
+        document.getElementById("dropzone-text").innerHTML =
+          `Drag &amp; drop your <code>questions.json</code> here (or click to browse)`;
+      }
+    })();
+  </script>
+</body>
+</html>

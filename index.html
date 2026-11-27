@@ -105,6 +105,7 @@
     .btn-success { background: var(--success); color: #fff; }
     .btn-success:hover:not(:disabled) { background: #15803d; }
     .btn-warn { background: var(--warn-bg); color: #92400e; border-color: #fde68a; }
+    .btn-warn:hover:not(:disabled) { background: #fde68a; }
     .btn-sm { padding: 5px 10px; font-size: 13px; }
 
     .dropzone {
@@ -125,6 +126,16 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .range-row input[type="number"] {
+      width: 110px;
     }
 
     .field label {
@@ -388,6 +399,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
           <h2 style="margin: 0;">1. Question Bank</h2>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button id="btn-remove-dups" class="btn btn-warn btn-sm" onclick="removeDuplicatesFromBank()" disabled>Remove Duplicates</button>
             <button id="btn-open-audit" class="btn btn-secondary btn-sm" onclick="openAuditView()" disabled>Audit &amp; Edit Question Bank</button>
             <button id="btn-export-json" class="btn btn-secondary btn-sm" onclick="exportBankJSON()" disabled>Export Updated JSON</button>
           </div>
@@ -430,12 +442,29 @@
           </div>
         </div>
 
+        <!-- Question Range Selector -->
+        <div class="field" style="margin-top: 16px;">
+          <label>Question Range (within selected sources)</label>
+          <div class="range-row">
+            <span style="font-size: 13px; color: var(--muted);">From #</span>
+            <input type="number" id="cfg-range-start" min="1" value="1" oninput="handleRangeChange()" />
+            <span style="font-size: 13px; color: var(--muted);">to #</span>
+            <input type="number" id="cfg-range-end" min="1" value="753" oninput="handleRangeChange()" />
+            <button type="button" class="btn btn-secondary btn-sm" onclick="resetRangeToFull()">Full Range</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="matchCountToRange()">Use All in Range</button>
+          </div>
+        </div>
+
         <div class="field" style="margin-top: 16px;">
           <label>Include Mock Tests / Sources</label>
           <div id="source-filter-list" class="source-checks"></div>
         </div>
 
         <div style="display: flex; flex-wrap: wrap; gap: 18px; margin-top: 16px;">
+          <label class="checkbox-row">
+            <input type="checkbox" id="cfg-exclude-dups" checked onchange="updateEligibleCount(true)" />
+            Skip duplicate questions
+          </label>
           <label class="checkbox-row">
             <input type="checkbox" id="cfg-shuffle-q" checked />
             Shuffle questions
@@ -557,6 +586,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
           <h2 style="margin: 0;">Audit &amp; Edit Question Bank</h2>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button id="btn-audit-remove-dups" class="btn btn-warn btn-sm" onclick="removeDuplicatesFromBank()">Remove Duplicates</button>
             <button class="btn btn-success btn-sm" onclick="exportBankJSON()">Export Updated JSON</button>
             <button class="btn btn-secondary btn-sm" onclick="showView('setup')">Done</button>
           </div>
@@ -571,6 +601,7 @@
             <label for="audit-filter">Filter</label>
             <select id="audit-filter" onchange="renderAuditList()">
               <option value="flagged">Flagged Issues Only</option>
+              <option value="duplicates">Duplicates Only</option>
               <option value="all">All Questions</option>
             </select>
           </div>
@@ -691,6 +722,26 @@
       return copy;
     }
 
+    function normalizeQuestionKey(stem) {
+      return String(stem || "")
+        .toLowerCase()
+        .replace(/^\s*(\(?\s*(q|ques|question)\s*\.?\s*\)?\s*:?\s*|\.\s*)/i, "")
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+    }
+
+    function getDuplicateIndices(bank) {
+      const seen = new Set();
+      const dupIndices = new Set();
+      bank.forEach((q, idx) => {
+        const key = normalizeQuestionKey(q.question);
+        if (!key) return;
+        if (seen.has(key)) dupIndices.add(idx);
+        else seen.add(key);
+      });
+      return dupIndices;
+    }
+
     function isTrueFalse(options) {
       if (!Array.isArray(options) || options.length !== 2) return false;
       const norm = new Set(options.map(o => String(o).trim().toLowerCase().replace(/\.$/, "")));
@@ -728,7 +779,7 @@
       document.getElementById("unsaved-badge").classList.toggle("hidden", !hasUnsavedEdits);
     }
 
-    // ===================== BANK LOADING =====================
+    // ===================== BANK LOADING & DEDUPLICATION =====================
     function loadBankData(parsed, fileName) {
       if (!Array.isArray(parsed) || !parsed.length) {
         alert("Invalid JSON: expected a non-empty array of questions.");
@@ -745,14 +796,33 @@
       }));
       hasUnsavedEdits = false;
       updateUnsavedUI();
-      populateSetup();
+      populateSetup(true);
     }
 
-    function populateSetup() {
+    function removeDuplicatesFromBank() {
+      const dupIndices = getDuplicateIndices(rawBank);
+      if (dupIndices.size === 0) {
+        alert("No duplicate questions found in the bank.");
+        return;
+      }
+      if (!confirm(`Found ${dupIndices.size} duplicate question(s). Remove them from the loaded question bank? (You can export the cleaned JSON afterward.)`)) {
+        return;
+      }
+      rawBank = rawBank.filter((_, idx) => !dupIndices.has(idx));
+      hasUnsavedEdits = true;
+      updateUnsavedUI();
+      populateSetup(true);
+      if (!document.getElementById("view-audit").classList.contains("hidden")) {
+        renderAuditList();
+      }
+    }
+
+    function populateSetup(resetRange = false) {
       if (!rawBank.length) return;
 
       const validCount = rawBank.filter(q => q.correct.length > 0 && q.options.length >= 2).length;
       const flaggedCount = rawBank.filter(q => getQuestionFlags(q).length > 0).length;
+      const dupCount = getDuplicateIndices(rawBank).size;
       const sources = [...new Set(rawBank.map(q => q.source))];
 
       document.getElementById("bank-status-box").classList.remove("hidden");
@@ -760,42 +830,113 @@
       document.getElementById("btn-open-audit").disabled = false;
       document.getElementById("btn-export-json").disabled = false;
 
+      const rmDupBtn = document.getElementById("btn-remove-dups");
+      rmDupBtn.disabled = dupCount === 0;
+      rmDupBtn.textContent = dupCount > 0 ? `Remove Duplicates (${dupCount})` : "No Duplicates";
+
+      const auditRmDupBtn = document.getElementById("btn-audit-remove-dups");
+      if (auditRmDupBtn) {
+        auditRmDupBtn.disabled = dupCount === 0;
+        auditRmDupBtn.textContent = dupCount > 0 ? `Remove Duplicates (${dupCount})` : "No Duplicates";
+      }
+
       document.getElementById("dropzone-text").innerHTML =
         `Loaded <strong>${escapeHtml(loadedFileName)}</strong> — drop another JSON file here to replace it.`;
 
       document.getElementById("bank-stats").innerHTML = `
         <div class="stat-pill">Total Questions: <strong>${rawBank.length}</strong></div>
         <div class="stat-pill">Ready for Exam: <strong>${validCount}</strong></div>
+        <div class="stat-pill">Duplicates: <strong style="color:${dupCount ? 'var(--warn)' : 'var(--success)'};">${dupCount}</strong></div>
         <div class="stat-pill">Sources: <strong>${sources.length}</strong></div>
         <div class="stat-pill">Audit Flags: <strong style="color:${flaggedCount ? 'var(--warn)' : 'var(--success)'};">${flaggedCount}</strong></div>
       `;
 
-      // Source checkboxes (preserve existing checks if same sources)
+      const prevSelected = new Set(getSelectedSources());
       const listEl = document.getElementById("source-filter-list");
-      listEl.innerHTML = sources.map((src, idx) => {
+      listEl.innerHTML = sources.map(src => {
         const cnt = rawBank.filter(q => q.source === src && q.correct.length > 0).length;
+        const checked = prevSelected.size === 0 || prevSelected.has(src);
         return `
           <label class="source-chip">
-            <input type="checkbox" class="src-check" value="${escapeHtml(src)}" checked onchange="updateEligibleCount()" />
+            <input type="checkbox" class="src-check" value="${escapeHtml(src)}" ${checked ? "checked" : ""} onchange="updateEligibleCount(true)" />
             <span>${escapeHtml(src)} (${cnt})</span>
           </label>
         `;
       }).join("");
 
-      updateEligibleCount();
+      updateEligibleCount(resetRange);
     }
 
     function getSelectedSources() {
       return [...document.querySelectorAll(".src-check:checked")].map(el => el.value);
     }
 
-    function updateEligibleCount() {
+    function getBaseEligiblePool() {
       const selected = new Set(getSelectedSources());
-      const eligible = rawBank.filter(q => selected.has(q.source) && q.correct.length > 0 && q.options.length >= 2);
-      document.getElementById("eligible-count-note").textContent = `${eligible.length} eligible questions selected`;
+      const excludeDups = document.getElementById("cfg-exclude-dups").checked;
+      const seen = new Set();
+      return rawBank.filter(q => {
+        if (!selected.has(q.source) || q.correct.length === 0 || q.options.length < 2) return false;
+        if (excludeDups) {
+          const key = normalizeQuestionKey(q.question);
+          if (key && seen.has(key)) return false;
+          if (key) seen.add(key);
+        }
+        return true;
+      });
+    }
+
+    function getRangedPool() {
+      const base = getBaseEligiblePool();
+      if (!base.length) return { base, ranged: [], start: 0, end: 0 };
+
+      let start = parseInt(document.getElementById("cfg-range-start").value, 10) || 1;
+      let end = parseInt(document.getElementById("cfg-range-end").value, 10) || base.length;
+      start = Math.max(1, Math.min(start, base.length));
+      end = Math.max(start, Math.min(end, base.length));
+
+      return { base, ranged: base.slice(start - 1, end), start, end };
+    }
+
+    function updateEligibleCount(resetRange = false) {
+      const base = getBaseEligiblePool();
+      const startInput = document.getElementById("cfg-range-start");
+      const endInput = document.getElementById("cfg-range-end");
+
+      startInput.max = Math.max(1, base.length);
+      endInput.max = Math.max(1, base.length);
+
+      if (resetRange || !parseInt(endInput.value, 10) || parseInt(endInput.value, 10) > base.length) {
+        startInput.value = base.length ? 1 : 0;
+        endInput.value = base.length;
+      }
+
+      handleRangeChange();
+    }
+
+    function handleRangeChange() {
+      const { base, ranged, start, end } = getRangedPool();
+      const noteEl = document.getElementById("eligible-count-note");
+      if (!base.length) {
+        noteEl.textContent = "0 eligible questions selected";
+        return;
+      }
+      noteEl.textContent = `${ranged.length} question(s) in range #${start}–#${end} (of ${base.length} eligible)`;
+
       const countInput = document.getElementById("cfg-count");
-      if (parseInt(countInput.value, 10) > eligible.length && eligible.length > 0) {
-        countInput.value = eligible.length;
+      if (parseInt(countInput.value, 10) > ranged.length && ranged.length > 0) {
+        countInput.value = ranged.length;
+      }
+    }
+
+    function resetRangeToFull() {
+      updateEligibleCount(true);
+    }
+
+    function matchCountToRange() {
+      const { ranged } = getRangedPool();
+      if (ranged.length > 0) {
+        document.getElementById("cfg-count").value = ranged.length;
       }
     }
 
@@ -840,14 +981,14 @@
 
     // ===================== EXAM ENGINE =====================
     function startExam() {
-      const selectedSources = new Set(getSelectedSources());
-      let pool = rawBank.filter(q => selectedSources.has(q.source) && q.correct.length > 0 && q.options.length >= 2);
+      const { ranged } = getRangedPool();
+      let pool = [...ranged];
       if (!pool.length) {
-        alert("No eligible questions available. Please select at least one source.");
+        alert("No eligible questions available in the selected range/sources.");
         return;
       }
 
-      const desiredCount = Math.max(1, Math.min(pool.length, parseInt(document.getElementById("cfg-count").value, 10) || 200));
+      const desiredCount = Math.max(1, Math.min(pool.length, parseInt(document.getElementById("cfg-count").value, 10) || pool.length));
       const minutes = Math.max(0, parseInt(document.getElementById("cfg-time").value, 10) || 0);
       passingScore = Math.max(1, Math.min(100, parseInt(document.getElementById("cfg-pass").value, 10) || 65));
       examMode = document.getElementById("cfg-mode").value;
@@ -1065,10 +1206,8 @@
         items
       };
 
-      // Persist attempt to localStorage
       saveAttemptResult(lastResult);
 
-      // Render Results View
       document.getElementById("results-subtitle").textContent =
         `Completed on ${lastResult.date} • Time Taken: ${formatDuration(elapsedSeconds)}`;
 
@@ -1281,11 +1420,21 @@
     function renderAuditList() {
       const query = document.getElementById("audit-search").value.trim().toLowerCase();
       const filter = document.getElementById("audit-filter").value;
+      const dupIndices = getDuplicateIndices(rawBank);
+
+      const auditRmDupBtn = document.getElementById("btn-audit-remove-dups");
+      if (auditRmDupBtn) {
+        auditRmDupBtn.disabled = dupIndices.size === 0;
+        auditRmDupBtn.textContent = dupIndices.size > 0 ? `Remove Duplicates (${dupIndices.size})` : "No Duplicates";
+      }
 
       const rows = [];
       rawBank.forEach((q, idx) => {
         const flags = getQuestionFlags(q);
+        const isDup = dupIndices.has(idx);
+        if (isDup) flags.push("Duplicate");
         if (filter === "flagged" && flags.length === 0) return;
+        if (filter === "duplicates" && !isDup) return;
         if (query) {
           const hay = `q${q.id} ${q.source} ${q.question} ${q.options.join(" ")}`.toLowerCase();
           if (!hay.includes(query)) return;
@@ -1306,7 +1455,7 @@
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
             <div style="font-size:12px; color:var(--muted);">
               <strong>${escapeHtml(q.source)} • Q${q.id}</strong>
-              ${flags.map(f => `<span class="badge badge-amber" style="margin-left:6px;">${escapeHtml(f)}</span>`).join("")}
+              ${flags.map(f => `<span class="badge ${f === "Duplicate" ? "badge-blue" : "badge-amber"}" style="margin-left:6px;">${escapeHtml(f)}</span>`).join("")}
             </div>
             <button class="btn btn-secondary btn-sm" onclick="openEditModal(${idx})">Edit</button>
           </div>

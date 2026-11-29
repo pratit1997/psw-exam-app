@@ -11066,5 +11066,873 @@
       0
     ],
     "explanation": ""
+  },
+  {
+    "id": 1,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Which is the systolic blood pressure?",
+    "options": [
+      "a point where the pulse is no longer felt",
+      "the point where the first sound is heard",
+      "the point where the last sound is heard",
+      "the point 30 mm hg above where the pulse was felt"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 2,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Which pulse location is generally used to take a pulse?",
+    "options": [
+      "the radial site",
+      "the apical radial site",
+      "the apical site",
+      "the brachial site"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 6,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Changes occur in the musculoskeletal system with aging. Which of the following is true?",
+    "options": [
+      "bones do not become brittle",
+      "older people should avoid exercise",
+      "joints become less stiff",
+      "range-of-motion exercises help slow the rate of musculoskeletal changes"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 12,
+    "source": "NACC Reviewer Sample 3",
+    "question": "A pathogen is a microbe that can cause:",
+    "options": [
+      "illness",
+      "infection",
+      "disease",
+      "all of the above"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 20,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Amanda is showing no emotions. Apathy can be described as what?",
+    "options": [
+      "extreme mood swings at night",
+      "her defense mechanism on a daily basis",
+      "an absence of emotional feeling",
+      "having anxiety or panic attacks"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 21,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Dementia with Lewy bodies is characterized by the following except:",
+    "options": [
+      "severe fluctuations in alertness and orientation",
+      "Parkinson disease-like motor symptoms",
+      "good judgement",
+      "recurrent visual hallucination"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 23,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Sexually aggressive behaviours have many causes such as:",
+    "options": [
+      "nervous system disorder",
+      "medication, fever, acquired brain injury",
+      "none of the above",
+      "both a and b"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 24,
+    "source": "NACC Reviewer Sample 3",
+    "question": "A form of therapy in which the client thoughts, feeling and behaviours are explored with the help of a mental health specialist is called?",
+    "options": [
+      "psychotherapy",
+      "phototherapy",
+      "electro convulsive therapy",
+      "magnetic resonance imaging"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 25,
+    "source": "NACC Reviewer Sample 3",
+    "question": "A disorder that causes unusual shifts in the person mood, energy and ability to function.",
+    "options": [
+      "anxiety disorder",
+      "schizophrenia",
+      "conduct disorder",
+      "bipolar disorder"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 26,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Collecting and putting things away in a guarded manner is what?",
+    "options": [
+      "agitation",
+      "delusions",
+      "hoarding",
+      "sundowning"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 27,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Which of the following statement about post-traumatic stress disorder (PTSD) is true?",
+    "options": [
+      "people with PTSD will often voluntarily share their experiences",
+      "PTSD occurs only in adults and mostly among men",
+      "survivors with PTSD will most likely improve without counselling",
+      "PTSD is a trauma-or-stress-related disorder"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 30,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Older people are at risk of suicide due to the following:",
+    "options": [
+      "they experience many losses",
+      "they lived their life to the fullest",
+      "they believe it is the only option",
+      "they have memory loss"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 31,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Young women between the ages of 15 and 30 experience brain injury twice as often as men.",
+    "options": [
+      "TRUE",
+      "FALSE"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 40,
+    "source": "NACC Reviewer Sample 3",
+    "question": "What increases the risk of infections?",
+    "options": [
+      "poor nutrition",
+      "the presence of disease or illness",
+      "open wounds and invasive devices like catheters",
+      "all of the above"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 41,
+    "source": "NACC Reviewer Sample 3",
+    "question": "What would increase the risk of choking in elderly clients who need assistance with feeding?",
+    "options": [
+      "feed slowly",
+      "serve small bites of food",
+      "keep the clients slightly reclined, so they do not get tired",
+      "check the care plan to make sure the client receives the correct food and fluid texture"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 42,
+    "source": "NACC Reviewer Sample 3",
+    "question": "What should you do if the label on a cleaning product is damaged?",
+    "options": [
+      "try to make up what is written so you know what protective actions to take",
+      "show the container to your supervisor",
+      "the container looks exactly like another one you have on hand and is running empty, so transfer the substance into the almost-empty container",
+      "apply a new label on top of the damaged one"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 44,
+    "source": "NACC Reviewer Sample 3",
+    "question": "You work in the community and your client has a lot of appliances. Which of the below is important to report to your supervisor?",
+    "options": [
+      "there are too many appliances on one power bar and clients refuse to unplug or move some of them",
+      "a convection oven that has not been in use for years",
+      "a few appliances with three-pronged plugs",
+      "a lot of lamps in one room, which may be too bright for the client's eyesight"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 45,
+    "source": "NACC Reviewer Sample 3",
+    "question": "When a client who has been on bed rest gets out of bed, the support worker should assist him into this position first:",
+    "options": [
+      "sims position",
+      "the lateral position",
+      "fowlers position",
+      "none of the above"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 46,
+    "source": "NACC Reviewer Sample 3",
+    "question": "What does contracture mean?",
+    "options": [
+      "a decrease in muscle size",
+      "lack of joints mobility caused by abnormal shortening of a muscle",
+      "loss of muscle strength as a result of inactivity",
+      "none of the above"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 49,
+    "source": "NACC Reviewer Sample 3",
+    "question": "The client uses crutches. The support worker should do all of the following except:",
+    "options": [
+      "order them",
+      "check the crutch tips to see if they are worn out or wet",
+      "make sure the bolts are tight",
+      "have the client wear street shoes with nonskid soles"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 50,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Which term refers to saying things that will deliberately offend another person?",
+    "options": [
+      "gossip",
+      "defamation",
+      "being rude",
+      "harassment"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 52,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Chronic stress can lead to which of the following?",
+    "options": [
+      "stressors",
+      "burnout",
+      "better sleep",
+      "better digestion"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 53,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Which of the following people would receive rehabilitation and restorative care services?",
+    "options": [
+      "a client who has been injured",
+      "a client in palliative care",
+      "a client who is in hospice care",
+      "a client who is in long-term care"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 58,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Which law ensures that every citizen has access to health care?",
+    "options": [
+      "the Medical Care Act",
+      "the Canada Health Act",
+      "the Long Term Care Facilities Act",
+      "the Hospital Insurance and Diagnostic Services Act"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 62,
+    "source": "NACC Reviewer Sample 3",
+    "question": "During an exchange of information, a message is sent:",
+    "options": [
+      "from a sender to a receiver",
+      "from a receiver to a sender",
+      "from a sender to another sender",
+      "without feedback"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 63,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Which statement accurately describes people living with disabilities due to illness, injury, or conditions present at birth?",
+    "options": [
+      "many adults with disabilities live in their own homes",
+      "all adults disabilities are the result of an illness",
+      "all adults disabilities are the result of an accident",
+      "disabilities do not affect mental function"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 70,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Don's care plan states BRP. The support worker knows this abbreviation stands for which of the following?",
+    "options": [
+      "twice a day",
+      "blood pressure",
+      "bathroom privileges",
+      "bowel movement"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 71,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Trochanter rolls:",
+    "options": [
+      "prevent the hips and legs from external rotation",
+      "prevent the hips and legs from internal rotation",
+      "prevent the hips and legs from pronation",
+      "prevent the hips and legs from abduction"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 72,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Support workers are permitted to take temperatures from the following sites except:",
+    "options": [
+      "oral",
+      "axillary",
+      "rectal",
+      "tympanic"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 73,
+    "source": "NACC Reviewer Sample 3",
+    "question": "When the nurse delegates a task to a PSW, who is accountable for the delegated task?",
+    "options": [
+      "PSW",
+      "nurse",
+      "case manager",
+      "doctor"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 74,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Tachycardia is:",
+    "options": [
+      "rapid breathing",
+      "slow coughing",
+      "rapid heart rate",
+      "slow heart rate"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 76,
+    "source": "NACC Reviewer Sample 3",
+    "question": "PT stands for:",
+    "options": [
+      "patient",
+      "physiotherapy",
+      "patient therapy",
+      "post operative"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 77,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Words used to describe pain include all the following except:",
+    "options": [
+      "pressing",
+      "vicelike",
+      "gnawing",
+      "pinching"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 83,
+    "source": "NACC Reviewer Sample 3",
+    "question": "A drop in BP when the client stands up is called:",
+    "options": [
+      "orthostatic hypotension",
+      "hypotension",
+      "postural hypotension",
+      "both a and c"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 88,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Example of physical restraints may include:",
+    "options": [
+      "bed rails",
+      "seat belts",
+      "medication at bedtime",
+      "both a and b"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 91,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Which of the following are considered to be malignant interactions?",
+    "options": [
+      "infantilizing",
+      "labelling",
+      "ignoring",
+      "all of the above"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 92,
+    "source": "NACC Reviewer Sample 3",
+    "question": "The ABC's of brain function are:",
+    "options": [
+      "effective, cognitive, behavioural",
+      "affective, cerebral, behavioural",
+      "affective, cognitive, behavioural",
+      "effective, cognitive, brain stem"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 96,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Positive interactions include all EXCEPT:",
+    "options": [
+      "validating",
+      "facilitating",
+      "intimidating",
+      "collaborating"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 100,
+    "source": "NACC Reviewer Sample 3",
+    "question": "When you are pinched you should do all except:",
+    "options": [
+      "remain calm",
+      "stabilize the body part",
+      "pull away",
+      "call for help"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 122,
+    "source": "NACC Reviewer Sample 3",
+    "question": "When a client is in late-stage dementia:",
+    "options": [
+      "attempting CPR is effective",
+      "attempting CPR and inserting a gastric tube are not helpful",
+      "transferring to the hospital for IV antibiotics is effective",
+      "inserting a gastric tube is helpful"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 125,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Of the list below, who pronounces the person dead?",
+    "options": [
+      "doctor or nurse",
+      "PSW",
+      "social worker",
+      "respiratory therapist"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 128,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Signs of approaching death include all of the following except:",
+    "options": [
+      "irregular breathing",
+      "decreased physical strength and increased drowsiness",
+      "decreased circulation, mottling feet, knees",
+      "the person cannot sleep"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 135,
+    "source": "NACC Reviewer Sample 3",
+    "question": "An enlarged head is seen with which disorder?",
+    "options": [
+      "Hydrocephalus",
+      "Myelomeningocele",
+      "Spina bifida occulta",
+      "Meningocele"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 143,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Sam and Chris are a couple who share parenting responsibilities for two children. Sam is the parent of one of the children, but both Sam and Chris are the legal parents of the other child. This is an example of a _______ family.",
+    "options": [
+      "blended",
+      "nuclear",
+      "single-parent",
+      "separated"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 147,
+    "source": "NACC Reviewer Sample 3",
+    "question": "All developmental disorders and disabilities are caused:",
+    "options": [
+      "during adulthood",
+      "due to trauma",
+      "during pregnancy",
+      "before the birth, at birth, or during childhood or adolescence"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 149,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Your client has been on pain medication at home. A week goes by and you realize that your client had only one bowel movement during that time. As a support worker, you depend on the care plan for your client's care. What will you do?",
+    "options": [
+      "change the client's diet",
+      "increase the client's fluid intake",
+      "encourage your client to use the toilet after breakfast",
+      "report the situation to your supervisor"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 151,
+    "source": "NACC Reviewer Sample 3",
+    "question": "The heart muscle relaxes during which period?",
+    "options": [
+      "bradycardia",
+      "tachycardia",
+      "systole",
+      "diastole"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 154,
+    "source": "NACC Reviewer Sample 3",
+    "question": "What is fecal incontinence?",
+    "options": [
+      "passage of a hard, dry stool",
+      "frequent passage of liquid stools",
+      "prolonged retention and accumulation of feces in the rectum",
+      "inability to control the passage of feces and gas through the anus"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 156,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Carl is recovering after receiving a laceration in a motor vehicle accident 8 days ago. Which phase of the wound healing process is he in?",
+    "options": [
+      "maturation phase",
+      "proliferative phase",
+      "inflammatory phase",
+      "tertiary phase"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 157,
+    "source": "NACC Reviewer Sample 3",
+    "question": "A support worker is emptying the urinary drainage bag. Which of the following actions indicates that the support worker correctly understands this procedure?",
+    "options": [
+      "the support worker places a towel on the floor in case of spills",
+      "the support worker positions the graduate at the same level as the drainage bag drain",
+      "the support worker allows only some of the urine to drain into the graduate, but does not empty the bag",
+      "the support worker measures the urine collected from the drainage bag"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 164,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Your client's spouse states that she suspects her husband was given expired insulin, but she does not want to make waves. You:",
+    "options": [
+      "tell her that the insulin is still okay, since when you eat expired food you're fine",
+      "tell her nurse she should be more careful next time",
+      "call the supervisor and report",
+      "ask the spouse what other mistakes the nurse makes"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 170,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Before giving medication, the nurse needs to identify the client. How should they do this?",
+    "options": [
+      "check if the label on the back of the client's clothing has the client's name on it",
+      "check the client's full name",
+      "follow the employer's policy",
+      "both b and c"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 172,
+    "source": "NACC Reviewer Sample 3",
+    "question": "What does the term metabolization refer to?",
+    "options": [
+      "chemical reactions that take place to convert a drug from smaller molecules into waste products",
+      "the passage of a drug from the site of administration into the bloodstream",
+      "the path the drug takes from the bloodstream to the body tissues at the intended site of action",
+      "how a medication enters and is absorbed in the body"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 174,
+    "source": "NACC Reviewer Sample 3",
+    "question": "What is a multidrug-resistant organism (MRO)?",
+    "options": [
+      "any single-celled or multicellular living thing",
+      "a strain of bacteria that is very difficult to treat with common antibiotics",
+      "a highly contagious infection of the respiratory tract such as an influenza",
+      "organisms that derive nourishment and protection from other living organisms, known as hosts"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 183,
+    "source": "NACC Reviewer Sample 3",
+    "question": "A client's call bell goes unanswered, and the client's son finds the client lying on sheets that are soaked with urine. This is an example of which of the following:",
+    "options": [
+      "physical abuse",
+      "neglect",
+      "emotional abuse",
+      "malpractice"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 191,
+    "source": "NACC Reviewer Sample 3",
+    "question": "Shampooing a client's hair can be done:",
+    "options": [
+      "during a shower",
+      "the sink",
+      "in a tub bath",
+      "all of the above"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 196,
+    "source": "NACC Reviewer Sample 3",
+    "question": "If a client is wearing an ostomy pouch, it is usually changed every:",
+    "options": [
+      "48 hours",
+      "3 to 7 days",
+      "every day",
+      "whenever feces is present"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 199,
+    "source": "NACC Reviewer Sample 3",
+    "question": "All of the following are Standard Practices when assisting with elimination except:",
+    "options": [
+      "cover bedpans",
+      "wear gloves",
+      "place soiled incontinence pads on the floor",
+      "wear a protective apron if there will be splashes"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": ""
   }
 ]
